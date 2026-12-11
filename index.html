@@ -18,6 +18,11 @@ h2{font-size:20px;margin:0 0 12px}
 .krow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pill{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;white-space:nowrap}
 .k{margin:0;font-size:16px;opacity:.9}
+.conv{margin:-6px 0 0;font-size:15px;opacity:.9}.acc .cv{margin-top:-4px}
+.today{display:grid;gap:6px;background:rgba(0,0,0,.15);border-radius:12px;padding:10px 12px}.today .tr{display:flex;justify-content:space-between;gap:8px;font-size:15px}.today .tr small{opacity:.8;font-weight:600;font-size:1em}
+.today .bar{height:8px}.today.over .bar i{background:#ffb4b4}.today .tov{font-size:14px;color:#ffd2d2;font-weight:700}
+legend .auto{display:inline;padding:0;border:0;background:none;font-size:13px;color:var(--g2);font-weight:700}
+.rate{display:flex;align-items:center;gap:8px}.rate select{width:auto}.rate input{flex:1}
 .tsw{display:flex;align-items:center;gap:4px;background:none;border:0;color:#fff;padding:0;font-size:18px;font-weight:800}.tsw svg{opacity:.85}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl button{width:100%;text-align:start;background:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
 .tl button[aria-current]{border-color:var(--g2);background:var(--mist)}.tl .n{font-weight:800}.tl .d{font-size:14px;color:var(--mute)}.tl .r{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;text-align:end;white-space:nowrap}.tl .ck{display:block;color:var(--g2);font-size:14px}
@@ -151,8 +156,10 @@ h1,h2,b,strong{font-weight:800}
   <div class="htrip"><button type="button" class="tsw" id="opentrips" aria-label="سفراتي"><span id="tname"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="tdates"></span></div>
   <div class="krow"><p class="k" id="klabel"></p><span class="pill" id="pill"></span></div>
   <p class="big" id="left"></p>
+  <p class="conv" id="lconv" hidden></p>
   <div class="bar" role="presentation"><i id="barfill"></i></div>
   <div class="stats" id="figs"></div>
+  <div class="today" id="today" hidden><div class="tr"><span>صرفت اليوم</span><b id="tdy"></b></div><div class="bar" role="presentation"><i id="tdybar"></i></div><span class="tov" id="tdyover" hidden></span></div>
 </section>
 <main class="band">
     <section class="accwrap">
@@ -181,6 +188,8 @@ h1,h2,b,strong{font-weight:800}
       <label>اسم السفرة<input id="trname" autocomplete="off" maxlength="40" placeholder="مثل: سفرة تايلند"></label>
       <div class="two"><label>من تاريخ<input type="date" id="trfrom"></label><label>إلى تاريخ<input type="date" id="trto"></label></div>
       <label>عملة هذي السفرة<select id="cur"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select></label>
+      <label>سعر الصرف (اختياري)<span class="rate"><span>1</span><select id="rhome"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select><span>=</span><input id="rate" inputmode="decimal" autocomplete="off" placeholder="مثلاً 112"><span id="rcur"></span></span></label>
+      <p class="hint">تحت المتبقي وكل حساب يطلع كم يسوى بعملتك. خله فاضي إذا ما تبيه.</p>
       <label>البطاقة الخضرا تحسب<select id="heroacc"></select></label>
       <p class="hint">المتبقي والمصروف والصرف باليوم في البطاقة الخضرا يكونون لهذا الحساب بس.</p>
     </div>
@@ -202,7 +211,7 @@ h1,h2,b,strong{font-weight:800}
       <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
       <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.16 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.17 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -227,6 +236,7 @@ h1,h2,b,strong{font-weight:800}
         <label class="amtl">المبلغ<input id="amt" inputmode="decimal" autocomplete="off" placeholder="0"><span class="cu" id="amtcur"></span></label>
         <fieldset id="pick"><legend>من أي حساب؟</legend></fieldset>
         <label>الوصف<input id="note" autocomplete="off" placeholder="مثلاً: بانزين، مقاضي، فاتورة"></label>
+        <div class="cats" id="qnotes"></div>
         <div class="cats" id="catpick" hidden></div>
         <label>التاريخ<input id="date" type="date"></label>
         <button class="go" type="submit">اخصم من الحساب</button>
@@ -327,6 +337,8 @@ const EPS=0.0005;
 const r3=x=>{const y=Math.round(x*1000)/1000;return y===0?0:y};
 const fmt=(n,c)=>{const d=D(c),f=Math.pow(10,d);let y=Math.round(n*f)/f;if(y===0)y=0;return y.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const money=(n,c=M().currency)=>fmt(n,c)+' '+c;
+// سعر الصرف: 1 home = rate من عملة السفرة
+const conv=n=>{const m=M(),h=m.home||'د.ك';return m.rate>0&&h!==m.currency?'≈ '+money(n/m.rate,h):''};
 const toLatin=v=>String(v==null?'':v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
 const num=v=>{let s=toLatin(v).replace(/[\s٬]/g,'').replace(/٫/g,'.');s=s.includes('.')?s.replace(/,/g,''):s.replace(/,/g,'.');return /^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
 const trs=m=>m.transfers||[];
@@ -360,7 +372,7 @@ function catOf(a,note){
 }
 const txCat=(t,a)=>a&&a.cats&&a.cats.length?(t.cat&&a.cats.includes(t.cat)?t.cat:catOf(a,t.note)):null;
 const cloneAcc=a=>({...a,...(a.cats?{cats:a.cats.slice()}:{}),...(a.catAmt?{catAmt:{...a.catAmt}}:{})});
-let formCat=null,formAcc=null;const openCatEd=new Set();const openCats=new Set(),dayOpen={};
+let formCat=null,formAcc=null,autoAcc=false;const openCatEd=new Set();const openCats=new Set(),dayOpen={};
 const CHEV='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderCats(){
   const id=(document.querySelector('#pick input:checked')||{}).value,a=M().accounts.find(x=>x.id===id),box=$('#catpick');
@@ -376,7 +388,10 @@ function save(){sync();render();try{const d=JSON.stringify(S);localStorage.setIt
 function setPage(pg){for(const d of document.querySelectorAll('.pg'))d.hidden=d.dataset.pg!==pg;
   for(const b of document.querySelectorAll('.tabbar button')){if(b.dataset.page===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   $('#fab').hidden=pg==='set';window.scrollTo(0,0)}
-function openAdd(){$('#ferr').textContent='';$('#date').value=today;for(const id of['#amt','#pick','#catpick','#note'])$(id).classList.remove('miss');renderCats();$('#addsheet').hidden=false;setTimeout(()=>$('#amt').focus(),150)}
+function openAdd(){const m=M();formAcc=m.accounts.some(a=>a.id===m.lastAcc)?m.lastAcc:null;formCat=null;autoAcc=!!formAcc;render();
+  const qn=[];for(const t of m.tx.slice().sort(byNew)){const n=(t.note||'').trim();if(n&&!qn.includes(n))qn.push(n);if(qn.length>=5)break}
+  $('#qnotes').innerHTML=qn.map(n=>'<button type="button" data-qn="'+esc(n)+'">'+esc(n)+'</button>').join('');$('#qnotes').hidden=!qn.length;
+  $('#ferr').textContent='';$('#date').value=today;for(const id of['#amt','#pick','#catpick','#note'])$(id).classList.remove('miss');renderCats();$('#addsheet').hidden=false;setTimeout(()=>$('#amt').focus(),150)}
 function tripDates(t){if(!t.from||!t.to)return'';const f=d=>new Date(d+'T00:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),a=f(t.from),b=f(t.to);
   return t.from.slice(0,7)===t.to.slice(0,7)?+t.from.slice(8)+' – '+b:t.from.slice(0,4)===t.to.slice(0,4)?a.replace(/\s*\d{4}$/,'')+' – '+b:a+' – '+b}
 function render(){
@@ -386,13 +401,26 @@ function render(){
   $('#klabel').textContent=ha?'المتبقي في '+ha.name:'المتبقي من ميزانية السفرة';
   $('#left').innerHTML=esc(fmt(left))+'<small>'+esc(M().currency)+'</small>';
   $('#left').style.color=left<-EPS?'#ffd2d2':'';
+  $('#lconv').hidden=!conv(left);$('#lconv').textContent=conv(left);
   $('#barfill').style.width=Math.max(0,Math.min(100,bud?left/bud*100:0))+'%';
-  const figs=[['صرفت',total],[ha?'الرصيد':'الميزانية',bud]],pill=$('#pill');pill.hidden=!(M().to&&today<=M().to&&(!M().from||today>=M().from));
-  if(!pill.hidden){
-    const e=new Date(M().to+'T00:00'),dl=Math.round((e-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)+1;
+  let figs=[['صرفت',total],[ha?'الرصيد':'الميزانية',bud]];const pill=$('#pill'),on=!!(m.to&&today<=m.to&&(!m.from||today>=m.from)),done=!!(m.to&&today>m.to);
+  pill.hidden=!on&&!done;$('#today').hidden=true;
+  if(on){
+    const e=new Date(m.to+'T00:00'),dl=Math.round((e-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)+1;
     pill.textContent=dl===1?'آخر يوم':dl===2?'باقي يومين':'باقي '+dl+(dl<=10?' أيام':' يوم');figs.push(['تقدر تصرف باليوم',Math.max(0,left)/dl]);
+    // صرفت اليوم: المسموح = المتبقي من بداية اليوم ÷ الأيام الباقية
+    const td=m.tx.filter(t=>t.date===today&&(!ha||t.acc===ha.id)).reduce((a,t)=>a+t.amt,0),al=Math.max(0,left+td)/dl,ov=td-al;
+    if(al>EPS||td>EPS){$('#today').hidden=false;$('#today').classList.toggle('over',ov>EPS);
+      $('#tdy').innerHTML=esc(fmt(td))+' <small>من '+esc(fmt(al))+'</small>';$('#tdybar').style.width=Math.min(100,al>EPS?td/al*100:100)+'%';
+      $('#tdyover').hidden=!(ov>EPS);$('#tdyover').textContent='زدت اليوم '+fmt(ov)+' عن المسموح'}
+  }else if(done){
+    // ملخص نهاية السفرة
+    pill.textContent='✓ السفرة خلصت';$('#klabel').textContent=ha?'تبقى في '+ha.name:'تبقى من ميزانية السفرة';
+    const days=m.from?Math.round((new Date(m.to+'T00:00')-new Date(m.from+'T00:00'))/864e5)+1:0;figs=[['صرفت',total]];
+    if(days>0)figs.push(['معدل اليوم',total/days]);
+    const top=!ha&&acc.length>1?acc.map(a=>[a,spentOf(a.id)]).sort((x,y)=>y[1]-x[1])[0]:null;if(top&&top[1]>EPS)figs.push(['أكثر حساب',top[0].name]);
   }
-  $('#figs').innerHTML=figs.map(f=>'<div><span>'+f[0]+'</span><b>'+esc(fmt(f[1]))+'</b></div>').join('');
+  $('#figs').innerHTML=figs.map(f=>'<div><span>'+f[0]+'</span><b>'+esc(typeof f[1]==='number'?fmt(f[1]):f[1])+'</b></div>').join('');
   $('#amtcur').textContent=M().currency;
   const as=acc.reduce((a,x)=>a+x.alloc,0);
   $('#allochint').textContent='ميزانية السفرة (مجموع الأرصدة): '+money(as);
@@ -401,12 +429,12 @@ function render(){
   $('#accs').innerHTML=acc.map(a=>{
     const al=effA(m,a),sp=spentOf(a.id),r=al-sp,p=al>EPS?Math.max(0,Math.min(100,sp/al*100)):(sp>EPS?100:0),nt=netTr(a.id);
     const note=r<-EPS?'<span class="cov">عجز '+esc(fmt(-r))+'</span>':'';
-    return '<button type="button" class="acc" data-id="'+esc(a.id)+'" aria-pressed="'+(filter===a.id)+'"><span class="n">'+esc(a.name)+'</span><span class="r'+(r<-EPS?' over':'')+'">'+esc(fmt(r))+' <small>'+esc(M().currency)+'</small></span><span class="m"><i class="'+(p>=90?'hot':'')+'" style="width:'+p+'%"></i></span><span class="s">صرفت <b>'+esc(fmt(sp))+'</b><br>من '+esc(fmt(al))+'</span>'+(Math.abs(nt)>0.0005?'<span class="s trn">'+(nt>0?'+':'−')+esc(fmt(Math.abs(nt)))+' تحويل</span>':'')+note+'</button>';
+    return '<button type="button" class="acc" data-id="'+esc(a.id)+'" aria-pressed="'+(filter===a.id)+'"><span class="n">'+esc(a.name)+'</span><span class="r'+(r<-EPS?' over':'')+'">'+esc(fmt(r))+' <small>'+esc(M().currency)+'</small></span>'+(conv(r)?'<span class="s cv">'+esc(conv(r))+'</span>':'')+'<span class="m"><i class="'+(p>=90?'hot':'')+'" style="width:'+p+'%"></i></span><span class="s">صرفت <b>'+esc(fmt(sp))+'</b><br>من '+esc(fmt(al))+'</span>'+(Math.abs(nt)>0.0005?'<span class="s trn">'+(nt>0?'+':'−')+esc(fmt(Math.abs(nt)))+' تحويل</span>':'')+note+'</button>';
   }).join('')||'<div class="sample" style="grid-column:1/-1"><span>ما عندك حسابات للحين. أضف حساباتك وأرصدتها، وميزانية السفرة تنحسب من مجموعها.</span><button class="chip" type="button" id="firstacc">+ أضف حساباتك</button></div>';
   {const fb=$('#firstacc');if(fb)fb.onclick=()=>$('#editacc').click();}
 
   const pick=$('#pick'),sel=formAcc;
-  pick.innerHTML='<legend>من أي حساب؟</legend><div class="chips">'+acc.map(a=>'<label><input type="radio" name="acc" value="'+esc(a.id)+'"'+(a.id===sel?' checked':'')+'><span>'+esc(a.name)+'</span></label>').join('')+'</div>';
+  pick.innerHTML='<legend>من أي حساب؟'+(autoAcc&&sel?' <span class="auto">· مختار تلقائياً (آخر حساب)</span>':'')+'</legend><div class="chips">'+acc.map(a=>'<label><input type="radio" name="acc" value="'+esc(a.id)+'"'+(a.id===sel?' checked':'')+'><span>'+esc(a.name)+'</span></label>').join('')+'</div>';
 
   const fa=acc.find(a=>a.id===filter);
   $('#tabs').innerHTML='<button type="button" role="tab" data-tab="" aria-selected="'+(!fa)+'">الكل<em>'+m.tx.length+'</em></button>'+acc.map(a=>'<button type="button" role="tab" data-tab="'+esc(a.id)+'" aria-selected="'+(filter===a.id)+'">'+esc(a.name)+'<em>'+m.tx.filter(t=>t.acc===a.id).length+'</em></button>').join('');
@@ -448,7 +476,8 @@ function render(){
   $('#swh').hidden=!!S.noSwipeHint||!$('#list li.sw');
   $('#ach').hidden=!!S.noAccHint||acc.length<2;
 
-  $('#cur').value=M().currency;
+  $('#cur').value=M().currency;$('#rcur').textContent=M().currency;$('#rhome').value=M().home||'د.ك';
+  if(document.activeElement!==$('#rate'))$('#rate').value=M().rate?String(M().rate):'';
   $('#triplist').innerHTML=S.trips.slice().sort((a,b)=>(b.from||'9999').localeCompare(a.from||'9999')).map(t=>{const on=t.id===S.cur;
     return '<li><button type="button" data-trip="'+esc(t.id)+'"'+(on?' aria-current="true"':'')+'><span class="n">'+esc(t.name||'سفرتي')+'</span><span class="d">'+esc([tripDates(t),t.currency].filter(Boolean).join(' · '))+'</span><span class="r">'+esc(money(t.budget-t.tx.reduce((a,x)=>a+x.amt,0),t.currency))+(on?'<span class="ck">✓ المفتوحة</span>':'')+'</span></button></li>'}).join('');
   if(document.activeElement!==$('#heroacc'))$('#heroacc').innerHTML='<option value="">كل الحسابات</option>'+acc.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===m.heroAcc?' selected':'')+'>'+esc(a.name)+'</option>').join('');
@@ -492,7 +521,7 @@ $('#f').addEventListener('submit',e=>{
   if(!note){miss.push('الوصف');$('#note').classList.add('miss')}
   if(miss.length){$('#ferr').textContent='ما تسجلت العملية، ناقص: '+miss.join('، ');return}
   $('#ferr').textContent='';
-  const r=addExpense({acc,amt,note:$('#note').value,date:$('#date').value||today,cat:formCat});
+  const r=addExpense({acc,amt,note:$('#note').value,date:$('#date').value||today,cat:formCat});M().lastAcc=acc;
   formCat=null;formAcc=null;$('#amt').value='';$('#note').value='';
   save();
   $('#addsheet').hidden=true;
@@ -629,6 +658,7 @@ document.addEventListener('click',e=>{
   if(el.id!=='deltrip'&&delArm){delArm=false;render()}
   if(el.dataset.trip){$('#tripsheet').hidden=true;if(el.dataset.trip!==S.cur)goTrip(el.dataset.trip);return}
   if(el.classList.contains('acc')){filter=el.dataset.id;render();setPage('log');return}
+  if(el.dataset.qn!==undefined){$('#note').value=el.dataset.qn;$('#note').classList.remove('miss');return}
   if(el.dataset.cat!==undefined){formCat=el.dataset.cat;$('#catpick').classList.remove('miss');renderCats();return}
   if(el.dataset.day){dayOpen[el.dataset.day]=el.getAttribute('aria-expanded')!=='true';render();return}
   if(el.dataset.grp!==undefined){const c=el.dataset.grp;openCats.has(c)?openCats.delete(c):openCats.add(c);render();return}
@@ -678,6 +708,8 @@ $('#ntf').addEventListener('submit',e=>{e.preventDefault();
   if(!c.accounts.length&&!c.tx.length&&!trs(c).length)S.trips=S.trips.filter(x=>x!==c);
   S.trips.push(t);$('#ntsheet').hidden=true;goTrip(t.id);toast('بدأت «'+t.name+'»، أضف حساباتها',null)});
 for(const id of['#tripsheet','#ntsheet'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).hidden=true});
+$('#rhome').addEventListener('change',e=>{M().home=e.target.value;e.target.blur();save()});
+$('#rate').addEventListener('change',e=>{const n=num(e.target.value);if(n>0)M().rate=n;else delete M().rate;e.target.blur();save()});
 $('#heroacc').addEventListener('change',e=>{const m=M();if(e.target.value)m.heroAcc=e.target.value;else delete m.heroAcc;e.target.blur();save()});
 $('#trname').addEventListener('change',e=>{M().name=e.target.value.trim().slice(0,40);e.target.blur();save()});
 for(const[id,k,o]of[['#trfrom','from','to'],['#trto','to','from']])$(id).addEventListener('change',e=>{const t=M(),v=e.target.value;t[k]=v;
@@ -685,7 +717,7 @@ for(const[id,k,o]of[['#trfrom','from','to'],['#trto','to','from']])$(id).addEven
 
 document.addEventListener('input',e=>{const t=e.target;if(!t||t.tagName!=='INPUT'||!/^(numeric|decimal)$/.test(t.getAttribute('inputmode')||''))return;const v=t.value,n=toLatin(v).replace(/٫/g,'.').replace(/٬/g,',');if(n===v)return;const p=t.selectionStart;t.value=n;try{t.setSelectionRange(p,p)}catch(_){}},true);
 $('#note').addEventListener('input',()=>$('#note').classList.remove('miss'));
-$('#pick').addEventListener('change',()=>{formAcc=(document.querySelector('#pick input:checked')||{}).value||null;formCat=null;$('#pick').classList.remove('miss');renderCats()});
+$('#pick').addEventListener('change',()=>{formAcc=(document.querySelector('#pick input:checked')||{}).value||null;if(autoAcc){autoAcc=false;$('#pick .auto')&&$('#pick .auto').remove()}formCat=null;$('#pick').classList.remove('miss');renderCats()});
 $('#amt').addEventListener('input',()=>$('#amt').classList.remove('miss'));
 $('#cur').addEventListener('change',e=>{M().currency=e.target.value;e.target.blur();save()});
 // عدّل الحسابات: الخانة تفضى أول ما تضغطها، والقديم يطلع رمادي. إذا طلعت بدون ما تكتب، يرجع القديم
