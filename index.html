@@ -202,7 +202,7 @@ h1,h2,b,strong{font-weight:800}
       <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
       <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.14 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.15 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -683,6 +683,11 @@ $('#note').addEventListener('input',()=>$('#note').classList.remove('miss'));
 $('#pick').addEventListener('change',()=>{formAcc=(document.querySelector('#pick input:checked')||{}).value||null;formCat=null;$('#pick').classList.remove('miss');renderCats()});
 $('#amt').addEventListener('input',()=>$('#amt').classList.remove('miss'));
 $('#cur').addEventListener('change',e=>{M().currency=e.target.value;e.target.blur();save()});
+// عدّل الحسابات: الخانة تفضى أول ما تضغطها، والقديم يطلع رمادي. إذا طلعت بدون ما تكتب، يرجع القديم
+$('#accedit').addEventListener('focusin',e=>{const i=e.target;if(i.tagName!=='INPUT'||'old' in i.dataset)return;
+  i.dataset.old=i.value;i.dataset.ph=i.placeholder;if(i.value)i.placeholder=i.value;i.value=''});
+$('#accedit').addEventListener('focusout',e=>{const i=e.target;if(!('old' in i.dataset))return;
+  if(i.value==='')i.value=i.dataset.old;i.placeholder=i.dataset.ph;delete i.dataset.old;delete i.dataset.ph});
 $('#accedit').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.acc)d.open?openCatEd.add(d.dataset.acc):openCatEd.delete(d.dataset.acc)},true);
 $('#accedit').addEventListener('click',e=>{
   const sm=e.target.closest('summary');if(sm){const d=sm.parentElement;if(d.dataset.acc)(!d.open)?openCatEd.add(d.dataset.acc):openCatEd.delete(d.dataset.acc);return}
