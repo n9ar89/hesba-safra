@@ -18,6 +18,9 @@ h2{font-size:20px;margin:0 0 12px}
 .krow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pill{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;white-space:nowrap}
 .k{margin:0;font-size:16px;opacity:.9}
+.tsw{display:flex;align-items:center;gap:4px;background:none;border:0;color:#fff;padding:0;font-size:18px;font-weight:800}.tsw svg{opacity:.85}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl button{width:100%;text-align:start;background:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.tl button[aria-current]{border-color:var(--g2);background:var(--mist)}.tl .n{font-weight:800}.tl .d{font-size:14px;color:var(--mute)}.tl .r{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;text-align:end;white-space:nowrap}.tl .ck{display:block;color:var(--g2);font-size:14px}
 .htrip{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:8px}.htrip strong{font-size:18px}.htrip span{font-size:14px;opacity:.85}
 .big{margin:0;font-size:clamp(34px,8vw,48px);line-height:1.05;font-weight:800;white-space:nowrap}
 .big small{font-size:.4em;font-weight:700;margin-inline-start:.3em}
@@ -145,7 +148,7 @@ h1,h2,b,strong{font-weight:800}
 </header>
 <div class="pg" data-pg="home">
 <section class="hero band">
-  <div class="htrip"><strong id="tname"></strong><span id="tdates"></span></div>
+  <div class="htrip"><button type="button" class="tsw" id="opentrips" aria-label="سفراتي"><span id="tname"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="tdates"></span></div>
   <div class="krow"><p class="k" id="klabel"></p><span class="pill" id="pill"></span></div>
   <p class="big" id="left"></p>
   <div class="bar" role="presentation"><i id="barfill"></i></div>
@@ -177,9 +180,9 @@ h1,h2,b,strong{font-weight:800}
     <div class="sc">
       <label>اسم السفرة<input id="trname" autocomplete="off" maxlength="40" placeholder="مثل: سفرة تايلند"></label>
       <div class="two"><label>من تاريخ<input type="date" id="trfrom"></label><label>إلى تاريخ<input type="date" id="trto"></label></div>
+      <label>عملة هذي السفرة<select id="cur"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select></label>
       <label>البطاقة الخضرا تحسب<select id="heroacc"></select></label>
       <p class="hint">المتبقي والمصروف والصرف باليوم في البطاقة الخضرا يكونون لهذا الحساب بس.</p>
-      <label>العملة<select id="cur"><option>د.ك</option><option>ر.س</option><option>د.إ</option><option>ر.ق</option><option>د.ب</option><option>ر.ع</option></select></label>
     </div>
     <p class="sect">القفل</p>
     <div class="sc">
@@ -196,10 +199,10 @@ h1,h2,b,strong{font-weight:800}
     </div>
     <p class="sect">منطقة الخطر</p>
     <div class="sc dz">
-      <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button></div>
-      <p class="hint">يمسح كل مصاريف السفرة. بعدها عندك ثانيتين تتراجع.</p>
+      <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
+      <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.13 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.14 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -255,6 +258,22 @@ h1,h2,b,strong{font-weight:800}
   <button class="go" type="submit">حوّل</button>
   <div class="btns"><button type="button" id="tcancel">إلغاء</button></div>
 </form></div>
+<div class="sheet" id="tripsheet" hidden><div class="sheetbox">
+  <div class="grab"></div>
+  <h2>سفراتي</h2>
+  <ul class="tl" id="triplist"></ul>
+  <button type="button" class="go" id="newtrip">+ سفرة جديدة</button>
+</div></div>
+<div class="sheet" id="ntsheet" hidden><form class="sheetbox" id="ntf" novalidate>
+  <div class="grab"></div>
+  <h2>سفرة جديدة</h2>
+  <label>اسم السفرة<input id="ntname" autocomplete="off" maxlength="40" placeholder="مثل: سفرة تايلند"></label>
+  <div class="two"><label>من تاريخ<input type="date" id="ntfrom"></label><label>إلى تاريخ<input type="date" id="ntto"></label></div>
+  <label>العملة<select id="ntcur"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select></label>
+  <p class="hint">السفرة الجديدة تبدأ فاضية: تضيف حساباتها وأرصدتها بعدين. السفرات القديمة تبقى محفوظة.</p>
+  <button class="go" type="submit">ابدأ السفرة</button>
+  <div class="btns"><button type="button" id="ntcancel" style="flex:1">إلغاء</button></div>
+</form></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button type="button" id="undo">تراجع</button></div>
 <div class="lock" id="lock" hidden><h2>حسبة السفرة</h2><p>اكتب الرمز</p><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="pinerr"></p></div></template><div id="app"></div><script>
 window.onerror=function(m,u,l){
@@ -272,7 +291,7 @@ window.onerror=function(m,u,l){
   p.textContent='صار خطأ، صوّر هذي الشاشة وارسلها:\n'+m+'\nسطر '+l;
   document.body.innerHTML='';document.body.appendChild(p);
 };
-</script><script>window.__INIT=(function(){var K='safra-data',B='safra-data-bak',ok=function(s){try{var o=JSON.parse(s);return o&&typeof o==='object'&&(o.trip||o.months)?o:null}catch(e){return null}};
+</script><script>window.__INIT=(function(){var K='safra-data',B='safra-data-bak',ok=function(s){try{var o=JSON.parse(s);return o&&typeof o==='object'&&(o.trips||o.trip||o.months)?o:null}catch(e){return null}};
 var a=null,b=null;try{a=localStorage.getItem(K);b=localStorage.getItem(B)}catch(e){}
 var o=a&&ok(a);if(!o&&a){try{localStorage.setItem('safra-corrupt-'+Date.now(),a)}catch(e){}window.__loadWarn='ملف البيانات كان خربان، فرجعت من النسخة الاحتياطية الداخلية.'}
 if(!o&&b){o=ok(b);if(o){try{localStorage.setItem(K,b)}catch(e){}}}return o})();</script><script>
@@ -280,29 +299,34 @@ if(!o&&b){o=ok(b);if(o){try{localStorage.setItem(K,b)}catch(e){}}}return o})();<
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // البيانات القديمة (نظام الأشهر) كلها تنضم في سفرة وحدة
-const toTrip=o=>{if(o.trip)return o;const t={name:'سفرتي',from:'',to:'',budget:0,accounts:[],tx:[],transfers:[]};
+const toTrip=o=>{if(o.trips||o.trip)return o;const t={name:'سفرتي',from:'',to:'',budget:0,accounts:[],tx:[],transfers:[]};
   for(const k of Object.keys(o.months||{}).sort()){const m=o.months[k];
     for(const a of m.accounts){const i=t.accounts.findIndex(x=>x.id===a.id);if(i<0)t.accounts.push(a);else t.accounts[i]=a}
     t.tx.push(...m.tx);t.transfers.push(...(m.transfers||[]))}
   o.trip=t;delete o.months;delete o.startDay;delete o.cur;return o};
 // التغطية التلقائية انشالت: جزء التغطية ينحذف، والمصروف يرجع بمبلغه كامل على حسابه
-const noCover=o=>{const t=o.trip;t.tx=t.tx.filter(x=>!x.from);for(const x of t.tx)if(x.split){x.amt=x.split.tot;delete x.split;delete x.link}
+const noCover=o=>{const t=o.trip;if(!t)return o;t.tx=t.tx.filter(x=>!x.from);for(const x of t.tx)if(x.split){x.amt=x.split.tot;delete x.split;delete x.link}
   delete o.overflow;delete o.coverAcc;delete o.coverCat;return o};
-let S=noCover(toTrip(window.__INIT||{currency:'د.ك'}));
+// من 1.14: أكثر من سفرة، وكل سفرة لها عملتها
+const toTrips=o=>{if(!o.trips){const t=o.trip||{name:'سفرتي',from:'',to:'',budget:0,accounts:[],tx:[],transfers:[]};
+    t.id=t.id||'p'+Date.now().toString(36);t.currency=t.currency||o.currency||'د.ك';o.trips=[t];o.cur=t.id;delete o.trip;delete o.currency}
+  if(!o.trips.some(t=>t.id===o.cur))o.cur=o.trips[0].id;return o};
+const norm3=o=>toTrips(noCover(toTrip(o)));
+let S=norm3(window.__INIT||{});
 $('#app').innerHTML=$('#tpl').innerHTML;
 
-let filter=null,undo=null,wipeArm=false;
+let filter=null,undo=null,wipeArm=false,delArm=false;
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=iso(now);
-const M=()=>S.trip;
-const sync=()=>{const m=M();m.budget=Math.round(m.accounts.reduce((a,x)=>a+x.alloc,0)*1000)/1000};
+const M=()=>S.trips.find(t=>t.id===S.cur);
+const sync=()=>{for(const m of S.trips)m.budget=Math.round(m.accounts.reduce((a,x)=>a+x.alloc,0)*1000)/1000};
 sync();
-const D=()=>S.currency==='د.ك'||S.currency==='د.ب'||S.currency==='ر.ع'?3:2;
+const D=(c=M().currency)=>c==='د.ك'||c==='د.ب'||c==='ر.ع'?3:2;
 const EPS=0.0005;
 const r3=x=>{const y=Math.round(x*1000)/1000;return y===0?0:y};
-const fmt=n=>{const f=Math.pow(10,D());let y=Math.round(n*f)/f;if(y===0)y=0;return y.toLocaleString('en-US',{minimumFractionDigits:D(),maximumFractionDigits:D()})};
-const money=n=>fmt(n)+' '+S.currency;
+const fmt=(n,c)=>{const d=D(c),f=Math.pow(10,d);let y=Math.round(n*f)/f;if(y===0)y=0;return y.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const money=(n,c=M().currency)=>fmt(n,c)+' '+c;
 const toLatin=v=>String(v==null?'':v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
 const num=v=>{let s=toLatin(v).replace(/[\s٬]/g,'').replace(/٫/g,'.');s=s.includes('.')?s.replace(/,/g,''):s.replace(/,/g,'.');return /^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
 const trs=m=>m.transfers||[];
@@ -353,15 +377,14 @@ function setPage(pg){for(const d of document.querySelectorAll('.pg'))d.hidden=d.
   for(const b of document.querySelectorAll('.tabbar button')){if(b.dataset.page===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   $('#fab').hidden=pg==='set';window.scrollTo(0,0)}
 function openAdd(){$('#ferr').textContent='';$('#date').value=today;for(const id of['#amt','#pick','#catpick','#note'])$(id).classList.remove('miss');renderCats();$('#addsheet').hidden=false;setTimeout(()=>$('#amt').focus(),150)}
+function tripDates(t){if(!t.from||!t.to)return'';const f=d=>new Date(d+'T00:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),a=f(t.from),b=f(t.to);
+  return t.from.slice(0,7)===t.to.slice(0,7)?+t.from.slice(8)+' – '+b:t.from.slice(0,4)===t.to.slice(0,4)?a.replace(/\s*\d{4}$/,'')+' – '+b:a+' – '+b}
 function render(){
   const m=M(),acc=m.accounts;
-  {const t=M(),f=d=>new Date(d+'T00:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
-    let dt='';if(t.from&&t.to){const[a,b]=[t.from,t.to].map(f);const sy=t.from.slice(0,4)===t.to.slice(0,4),sm=sy&&t.from.slice(0,7)===t.to.slice(0,7);
-      dt=sm?+t.from.slice(8)+' – '+b:sy?a.replace(/\s*\d{4}$/,'')+' – '+b:a+' – '+b}
-    $('#tname').textContent=t.name||'سفرتي';$('#tdates').textContent=dt}
+  $('#tname').textContent=M().name||'سفرتي';$('#tdates').textContent=tripDates(M());
   const ha=acc.find(a=>a.id===m.heroAcc),bud=ha?effA(m,ha):m.budget,total=ha?spentOf(ha.id):m.tx.reduce((a,t)=>a+t.amt,0),left=bud-total;
   $('#klabel').textContent=ha?'المتبقي في '+ha.name:'المتبقي من ميزانية السفرة';
-  $('#left').innerHTML=esc(fmt(left))+'<small>'+esc(S.currency)+'</small>';
+  $('#left').innerHTML=esc(fmt(left))+'<small>'+esc(M().currency)+'</small>';
   $('#left').style.color=left<-EPS?'#ffd2d2':'';
   $('#barfill').style.width=Math.max(0,Math.min(100,bud?left/bud*100:0))+'%';
   const figs=[['صرفت',total],[ha?'الرصيد':'الميزانية',bud]],pill=$('#pill');pill.hidden=!(M().to&&today<=M().to&&(!M().from||today>=M().from));
@@ -370,7 +393,7 @@ function render(){
     pill.textContent=dl===1?'آخر يوم':dl===2?'باقي يومين':'باقي '+dl+(dl<=10?' أيام':' يوم');figs.push(['تقدر تصرف باليوم',Math.max(0,left)/dl]);
   }
   $('#figs').innerHTML=figs.map(f=>'<div><span>'+f[0]+'</span><b>'+esc(fmt(f[1]))+'</b></div>').join('');
-  $('#amtcur').textContent=S.currency;
+  $('#amtcur').textContent=M().currency;
   const as=acc.reduce((a,x)=>a+x.alloc,0);
   $('#allochint').textContent='ميزانية السفرة (مجموع الأرصدة): '+money(as);
 
@@ -378,7 +401,7 @@ function render(){
   $('#accs').innerHTML=acc.map(a=>{
     const al=effA(m,a),sp=spentOf(a.id),r=al-sp,p=al>EPS?Math.max(0,Math.min(100,sp/al*100)):(sp>EPS?100:0),nt=netTr(a.id);
     const note=r<-EPS?'<span class="cov">عجز '+esc(fmt(-r))+'</span>':'';
-    return '<button type="button" class="acc" data-id="'+esc(a.id)+'" aria-pressed="'+(filter===a.id)+'"><span class="n">'+esc(a.name)+'</span><span class="r'+(r<-EPS?' over':'')+'">'+esc(fmt(r))+' <small>'+esc(S.currency)+'</small></span><span class="m"><i class="'+(p>=90?'hot':'')+'" style="width:'+p+'%"></i></span><span class="s">صرفت <b>'+esc(fmt(sp))+'</b><br>من '+esc(fmt(al))+'</span>'+(Math.abs(nt)>0.0005?'<span class="s trn">'+(nt>0?'+':'−')+esc(fmt(Math.abs(nt)))+' تحويل</span>':'')+note+'</button>';
+    return '<button type="button" class="acc" data-id="'+esc(a.id)+'" aria-pressed="'+(filter===a.id)+'"><span class="n">'+esc(a.name)+'</span><span class="r'+(r<-EPS?' over':'')+'">'+esc(fmt(r))+' <small>'+esc(M().currency)+'</small></span><span class="m"><i class="'+(p>=90?'hot':'')+'" style="width:'+p+'%"></i></span><span class="s">صرفت <b>'+esc(fmt(sp))+'</b><br>من '+esc(fmt(al))+'</span>'+(Math.abs(nt)>0.0005?'<span class="s trn">'+(nt>0?'+':'−')+esc(fmt(Math.abs(nt)))+' تحويل</span>':'')+note+'</button>';
   }).join('')||'<div class="sample" style="grid-column:1/-1"><span>ما عندك حسابات للحين. أضف حساباتك وأرصدتها، وميزانية السفرة تنحسب من مجموعها.</span><button class="chip" type="button" id="firstacc">+ أضف حساباتك</button></div>';
   {const fb=$('#firstacc');if(fb)fb.onclick=()=>$('#editacc').click();}
 
@@ -425,7 +448,9 @@ function render(){
   $('#swh').hidden=!!S.noSwipeHint||!$('#list li.sw');
   $('#ach').hidden=!!S.noAccHint||acc.length<2;
 
-  $('#cur').value=S.currency;
+  $('#cur').value=M().currency;
+  $('#triplist').innerHTML=S.trips.slice().sort((a,b)=>(b.from||'9999').localeCompare(a.from||'9999')).map(t=>{const on=t.id===S.cur;
+    return '<li><button type="button" data-trip="'+esc(t.id)+'"'+(on?' aria-current="true"':'')+'><span class="n">'+esc(t.name||'سفرتي')+'</span><span class="d">'+esc([tripDates(t),t.currency].filter(Boolean).join(' · '))+'</span><span class="r">'+esc(money(t.budget-t.tx.reduce((a,x)=>a+x.amt,0),t.currency))+(on?'<span class="ck">✓ المفتوحة</span>':'')+'</span></button></li>'}).join('');
   if(document.activeElement!==$('#heroacc'))$('#heroacc').innerHTML='<option value="">كل الحسابات</option>'+acc.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===m.heroAcc?' selected':'')+'>'+esc(a.name)+'</option>').join('');
   for(const[id,k]of[['#trname','name'],['#trfrom','from'],['#trto','to']])if(document.activeElement!==$(id))$(id).value=M()[k]||'';
   const ae=$('#accedit');
@@ -434,6 +459,7 @@ function render(){
   }
   renderCats();
   $('#wipe').textContent=wipeArm?'اضغط مرة ثانية للتأكيد':'امسح مصاريف هذي السفرة';
+  $('#deltrip').textContent=delArm?'اضغط مرة ثانية للتأكيد':'احذف هذي السفرة';
 }
 
 function toast(msg,fn,warn){
@@ -595,6 +621,8 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
   if(el.dataset.hide){S[el.dataset.hide]=1;save();return}
   if(el.id!=='wipe'&&wipeArm){wipeArm=false;render()}
+  if(el.id!=='deltrip'&&delArm){delArm=false;render()}
+  if(el.dataset.trip){$('#tripsheet').hidden=true;if(el.dataset.trip!==S.cur)goTrip(el.dataset.trip);return}
   if(el.classList.contains('acc')){filter=el.dataset.id;render();setPage('log');return}
   if(el.dataset.cat!==undefined){formCat=el.dataset.cat;$('#catpick').classList.remove('miss');renderCats();return}
   if(el.dataset.day){dayOpen[el.dataset.day]=el.getAttribute('aria-expanded')!=='true';render();return}
@@ -625,10 +653,26 @@ document.addEventListener('click',e=>{
     case 'editacc':$('#accedit').innerHTML='';render();$('#accpanel').hidden=false;break;
     case 'doneacc':document.activeElement&&document.activeElement.blur();$('#accpanel').hidden=true;break;
     case 'addacc':{M().accounts.push({id:uid('a'),name:'حساب جديد',alloc:0});$('#accedit').innerHTML='';save();const i=$('#accedit .ae:last-child input');if(i){i.focus();i.select()}break}
+    case 'opentrips':render();$('#tripsheet').hidden=false;break;
+    case 'newtrip':openNew();break;
+    case 'ntcancel':$('#ntsheet').hidden=true;break;
+    case 'deltrip':if(!delArm){delArm=true;render()}else{delArm=false;const old=S.trips.slice(),oc=S.cur,t=M();
+      S.trips=S.trips.filter(x=>x!==t);
+      if(S.trips.length)goTrip(S.trips[0].id);else{S.trips=[blankTrip(t.currency)];goTrip(S.trips[0].id);openNew()}
+      toast('انحذفت «'+(t.name||'سفرتي')+'»',()=>{S.trips=old;goTrip(oc)})}break;
     case 'wipe':if(!wipeArm){wipeArm=true;render()}else{wipeArm=false;const m=M(),old=m.tx;m.tx=[];save();toast('انمسحت مصاريف السفرة',()=>{m.tx=old.concat(m.tx);save()})}break;
   }
 });
 
+const blankTrip=c=>({id:uid('p'),name:'سفرتي',from:'',to:'',currency:c,budget:0,accounts:[],tx:[],transfers:[]});
+function goTrip(id){S.cur=id;filter=null;openCats.clear();openCatEd.clear();$('#accedit').innerHTML='';save()}
+function openNew(){$('#ntname').value='';$('#ntfrom').value='';$('#ntto').value='';$('#ntcur').value=M().currency;$('#tripsheet').hidden=true;$('#ntsheet').hidden=false}
+$('#ntf').addEventListener('submit',e=>{e.preventDefault();
+  const c=M(),t=blankTrip($('#ntcur').value);t.name=$('#ntname').value.trim().slice(0,40)||'سفرتي';t.from=$('#ntfrom').value;t.to=$('#ntto').value;
+  if(t.from&&t.to&&t.from>t.to)t.to=t.from;
+  if(!c.accounts.length&&!c.tx.length&&!trs(c).length)S.trips=S.trips.filter(x=>x!==c);
+  S.trips.push(t);$('#ntsheet').hidden=true;goTrip(t.id);toast('بدأت «'+t.name+'»، أضف حساباتها',null)});
+for(const id of['#tripsheet','#ntsheet'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).hidden=true});
 $('#heroacc').addEventListener('change',e=>{const m=M();if(e.target.value)m.heroAcc=e.target.value;else delete m.heroAcc;e.target.blur();save()});
 $('#trname').addEventListener('change',e=>{M().name=e.target.value.trim().slice(0,40);e.target.blur();save()});
 for(const[id,k,o]of[['#trfrom','from','to'],['#trto','to','from']])$(id).addEventListener('change',e=>{const t=M(),v=e.target.value;t[k]=v;
@@ -638,7 +682,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||t.tagName!=='INPUT
 $('#note').addEventListener('input',()=>$('#note').classList.remove('miss'));
 $('#pick').addEventListener('change',()=>{formAcc=(document.querySelector('#pick input:checked')||{}).value||null;formCat=null;$('#pick').classList.remove('miss');renderCats()});
 $('#amt').addEventListener('input',()=>$('#amt').classList.remove('miss'));
-$('#cur').addEventListener('change',e=>{S.currency=e.target.value;save()});
+$('#cur').addEventListener('change',e=>{M().currency=e.target.value;e.target.blur();save()});
 $('#accedit').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.acc)d.open?openCatEd.add(d.dataset.acc):openCatEd.delete(d.dataset.acc)},true);
 $('#accedit').addEventListener('click',e=>{
   const sm=e.target.closest('summary');if(sm){const d=sm.parentElement;if(d.dataset.acc)(!d.open)?openCatEd.add(d.dataset.acc):openCatEd.delete(d.dataset.acc);return}
@@ -675,9 +719,9 @@ $('#backup').addEventListener('click',async()=>{const c={...S};delete c.pin;cons
   catch(e){if(e&&e.name==='AbortError'){$('#bkok').textContent='';return}}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   $('#bkok').textContent='انحفظ الملف '+name+' ✓';});
-const validState=o=>!!o&&typeof o==='object'&&(o.trip?[o.trip]:o.months&&typeof o.months==='object'?Object.values(o.months):[]).length>0&&
-  (o.trip?[o.trip]:Object.values(o.months)).every(m=>m&&Array.isArray(m.accounts)&&Array.isArray(m.tx)&&m.tx.every(t=>t&&t.acc&&typeof t.amt==='number'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)));
-function swapState(o){S=noCover(toTrip(o));filter=null;openCats.clear();openCatEd.clear();$('#accedit').innerHTML='';save()}
+const tripsOf=o=>Array.isArray(o.trips)?o.trips:o.trip?[o.trip]:o.months&&typeof o.months==='object'?Object.values(o.months):[];
+const validState=o=>!!o&&typeof o==='object'&&tripsOf(o).length>0&&tripsOf(o).every(m=>m&&Array.isArray(m.accounts)&&Array.isArray(m.tx)&&m.tx.every(t=>t&&t.acc&&typeof t.amt==='number'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)));
+function swapState(o){S=norm3(o);filter=null;openCats.clear();openCatEd.clear();$('#accedit').innerHTML='';save()}
 $('#restorebtn').addEventListener('click',()=>$('#restorefile').click());
 $('#restorefile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   let o;try{o=JSON.parse((await f.text()).trim())}catch(_){o=null}
