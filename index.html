@@ -22,7 +22,6 @@ h2{font-size:20px;margin:0 0 12px}
 .today{display:grid;gap:6px;background:rgba(0,0,0,.15);border-radius:12px;padding:10px 12px}.today .tr{display:flex;justify-content:space-between;gap:8px;font-size:15px}.today .tr small{opacity:.8;font-weight:600;font-size:1em}
 .today .bar{height:8px}.today.over .bar i{background:#ffb4b4}.today .tov{font-size:14px;color:#ffd2d2;font-weight:700}
 legend .auto{display:inline;padding:0;border:0;background:none;font-size:13px;color:var(--g2);font-weight:700}
-.rate{display:flex;align-items:center;gap:8px}.rate select{width:auto}.rate input{flex:1}
 .tsw{display:flex;align-items:center;gap:4px;background:none;border:0;color:#fff;padding:0;font-size:18px;font-weight:800}.tsw svg{opacity:.85}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl button{width:100%;text-align:start;background:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
 .tl button[aria-current]{border-color:var(--g2);background:var(--mist)}.tl .n{font-weight:800}.tl .d{font-size:14px;color:var(--mute)}.tl .r{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;text-align:end;white-space:nowrap}.tl .ck{display:block;color:var(--g2);font-size:14px}
@@ -107,14 +106,23 @@ li.sub.sw{padding-inline-start:0}li.sub.sw .mv{background:var(--mist);padding-in
 .swh span{flex:1}.swh button{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:20px}
 .empty{color:var(--mute);padding:18px 0}
 .sect{font-size:14px;color:var(--mute);font-weight:800;margin:20px 6px 8px}
-.sc{background:var(--mist);border-radius:18px;padding:16px;display:grid;gap:12px}.sc.dz{background:none;border:1.5px solid rgba(229,72,77,.35)}.dz .danger{flex:1}
+.gl{background:var(--mist);border-radius:16px;overflow:hidden}
+.gl .row{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:start;font-size:16px;font-weight:700;color:var(--ink)}
+.gl .row:last-child{border-bottom:0}.gl .lb{flex:1;white-space:nowrap}.gl .bad{color:var(--bad)}
+.gl input,.gl select{width:auto;max-width:55%;min-height:0;border:0;background:none;text-align:left;color:var(--mute);padding:4px 0;-webkit-appearance:none;appearance:none}
+.gl input::-webkit-date-and-time-value{text-align:left}.gl input::-webkit-calendar-picker-indicator{display:none}
+.gl .rt{display:flex;align-items:center;gap:6px;color:var(--mute)}.gl .rt input,.gl .rt select{background:var(--bg);border-radius:8px;padding:4px 8px;text-align:center;color:var(--ink)}.gl .rt input{width:64px}
+.ic{width:30px;height:30px;border-radius:8px;background:var(--g);display:grid;place-items:center;flex:none}.ic svg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic.b{background:#2f7de1}.ic.v{background:#8a5cf6}.ic.o{background:#e8930c}.ic.r{background:var(--bad)}
+.chv{fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round}
+.sm{border:0;background:var(--g);color:#fff;border-radius:9px;padding:5px 14px;font-weight:700}
+.foot{font-size:13px;color:var(--mute);margin:6px 8px 0}.foot.ok{color:var(--g2);margin:4px 8px 0}
 .set{display:grid;gap:12px;margin-top:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .ae{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;align-items:end}
 .ae button{height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
-.btns .danger{color:var(--bad)}
 .hint{font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;z-index:8;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom));margin-inline:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .sheet:not([hidden])~.toast{bottom:auto;top:max(16px,env(safe-area-inset-top))}
@@ -185,34 +193,39 @@ h1,h2,b,strong{font-weight:800}
 <main class="band">
     <h2 class="logh">الإعدادات</h2>
     <p class="sect">السفرة</p>
-    <div class="sc">
-      <label>اسم السفرة<input id="trname" autocomplete="off" maxlength="40" placeholder="مثل: سفرة تايلند"></label>
-      <div class="two"><label>من تاريخ<input type="date" id="trfrom"></label><label>إلى تاريخ<input type="date" id="trto"></label></div>
-      <label>عملة هذي السفرة<select id="cur"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select></label>
-      <label>سعر الصرف (اختياري)<span class="rate"><span>1</span><select id="rhome"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select><span>=</span><input id="rate" inputmode="decimal" autocomplete="off" placeholder="مثلاً 112"><span id="rcur"></span></span></label>
-      <p class="hint">تحت المتبقي وكل حساب يطلع كم يسوى بعملتك. خله فاضي إذا ما تبيه.</p>
-      <label>البطاقة الخضرا تحسب<select id="heroacc"></select></label>
-      <p class="hint">المتبقي والمصروف والصرف باليوم في البطاقة الخضرا يكونون لهذا الحساب بس.</p>
+    <div class="gl">
+      <label class="row"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><span class="lb">الاسم</span><input id="trname" autocomplete="off" maxlength="40" placeholder="مثل: سفرة تايلند"></label>
+      <label class="row"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="lb">من</span><input type="date" id="trfrom"></label>
+      <label class="row"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="lb">إلى</span><input type="date" id="trto"></label>
+      <label class="row"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.5 6 4.5 0 1.3-1.3 2.3-3 2.3a3.5 3.5 0 0 1-3-1.5M12 6v1.5M12 16.5V18"/></svg></i><span class="lb">العملة</span><select id="cur"><option value="د.ك">دينار كويتي د.ك</option><option value="ر.س">ريال سعودي ر.س</option><option value="د.إ">درهم إماراتي د.إ</option><option value="ر.ق">ريال قطري ر.ق</option><option value="د.ب">دينار بحريني د.ب</option><option value="ر.ع">ريال عماني ر.ع</option><option value="$">دولار أمريكي $</option><option value="€">يورو €</option><option value="£">جنيه إسترليني £</option><option value="฿">بات تايلندي ฿</option><option value="₺">ليرة تركية ₺</option><option value="ج.م">جنيه مصري ج.م</option></select></label>
     </div>
+    <p class="sect">عملتك والبطاقة الخضرا</p>
+    <div class="gl">
+      <div class="row"><i class="ic b"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></i><span class="lb">سعر الصرف</span><span class="rt"><span>1</span><select id="rhome" aria-label="عملتك"><option value="د.ك">د.ك</option><option value="ر.س">ر.س</option><option value="د.إ">د.إ</option><option value="ر.ق">ر.ق</option><option value="د.ب">د.ب</option><option value="ر.ع">ر.ع</option><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="฿">฿</option><option value="₺">₺</option><option value="ج.م">ج.م</option></select><span>=</span><input id="rate" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="سعر الصرف"><span id="rcur"></span></span></div>
+      <label class="row"><i class="ic b"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></i><span class="lb">البطاقة تحسب</span><select id="heroacc"></select></label>
+    </div>
+    <p class="foot">سعر الصرف يطلع لك كل مبلغ بعملتك. خله فاضي إذا ما تبيه.</p>
     <p class="sect">القفل</p>
-    <div class="sc">
-      <label>رمز القفل (٤ أرقام أو أكثر، خلّه فاضي عشان تلغي القفل)<input id="pinset" type="password" inputmode="numeric" autocomplete="off" placeholder="بدون قفل"></label>
-      <div class="btns"><button type="button" id="savepin">احفظ الرمز</button></div>
-      <p class="ok" id="pinok"></p>
+    <div class="gl">
+      <div class="row"><i class="ic v"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span class="lb">رمز القفل</span><input id="pinset" type="password" inputmode="numeric" autocomplete="off" placeholder="بدون قفل" aria-label="رمز القفل"><button type="button" class="sm" id="savepin">احفظ</button></div>
     </div>
+    <p class="foot">٤ أرقام أو أكثر. خله فاضي عشان تلغي القفل.</p>
+    <p class="ok foot" id="pinok"></p>
     <p class="sect">النسخة الاحتياطية</p>
-    <div class="sc">
-      <p class="hint">النسخة الاحتياطية ملف تحفظه في «الملفات» أو iCloud. لو مسحت التطبيق أو غيرت جوالك، اختار الملف وترجع بياناتك.</p>
-      <div class="btns"><button type="button" id="backup">احفظ نسخة احتياطية (ملف)</button><button type="button" id="restorebtn">رجّع من ملف</button></div>
-      <input type="file" id="restorefile" accept=".json,application/json,text/plain" hidden>
-      <p class="ok" id="bkok"></p>
+    <div class="gl">
+      <button type="button" class="row" id="backup"><i class="ic o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span class="lb">احفظ نسخة احتياطية</span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="row" id="restorebtn"><i class="ic o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></i><span class="lb">رجّع من ملف</span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     </div>
+    <input type="file" id="restorefile" accept=".json,application/json,text/plain" hidden>
+    <p class="foot">تحفظها في «الملفات» أو iCloud، وترجع فيها بياناتك لو غيرت جوالك.</p>
+    <p class="ok foot" id="bkok"></p>
     <p class="sect">منطقة الخطر</p>
-    <div class="sc dz">
-      <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
-      <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
+    <div class="gl">
+      <button type="button" class="row bad" id="wipe"><i class="ic r"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></i><span class="lb">امسح مصاريف هذي السفرة</span></button>
+      <button type="button" class="row bad" id="deltrip"><i class="ic r"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></i><span class="lb">احذف هذي السفرة</span></button>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.18 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="foot">عندك ثانيتين تتراجع بعد المسح أو الحذف.</p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.19 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -489,8 +502,8 @@ function render(){
     ae.innerHTML=acc.map(a=>'<div class="ae" data-id="'+esc(a.id)+'"><label>اسم الحساب<input data-k="name" value="'+esc(a.name)+'"></label><label>الرصيد<input data-k="alloc" inputmode="decimal" value="'+esc(fmt(a.alloc).replace(/,/g,''))+'"></label><button type="button" data-rm="'+esc(a.id)+'" aria-label="احذف الحساب">×</button><details class="catsed"'+(openCatEd.has(a.id)?' open':'')+' data-acc="'+esc(a.id)+'"><summary>البنود'+(a.cats&&a.cats.length?' ('+a.cats.length+')':' (ما فيه)')+'</summary><p class="hint">اكتب اسم كل بند والمبلغ المحدد له (اختياري). أول بند تنحط فيه المصاريف اللي ما تطابق أي بند.</p>'+(a.cats||[]).map((c,i)=>'<div class="crow"><input data-k="cname" data-i="'+i+'" value="'+esc(c)+'" aria-label="اسم البند"><input data-k="camt" data-i="'+i+'" inputmode="decimal" placeholder="المبلغ" value="'+(a.catAmt&&a.catAmt[c]>0?esc(fmt(a.catAmt[c]).replace(/,/g,'')):'')+'" aria-label="مبلغ البند"><button type="button" data-crm="'+i+'" aria-label="احذف البند">×</button></div>').join('')+'<div class="btns"><button type="button" data-cadd="1">+ أضف بند</button></div>'+(a.cats&&a.catAmt?'<p class="hint">مجموع مبالغ البنود: '+esc(money(a.cats.reduce((x,c)=>x+(a.catAmt[c]||0),0)))+' من رصيد الحساب '+esc(money(a.alloc))+'</p>':'')+'</details></div>').join('');
   }
   renderCats();
-  $('#wipe').textContent=wipeArm?'اضغط مرة ثانية للتأكيد':'امسح مصاريف هذي السفرة';
-  $('#deltrip').textContent=delArm?'اضغط مرة ثانية للتأكيد':'احذف هذي السفرة';
+  $('#wipe .lb').textContent=wipeArm?'اضغط مرة ثانية للتأكيد':'امسح مصاريف هذي السفرة';
+  $('#deltrip .lb').textContent=delArm?'اضغط مرة ثانية للتأكيد':'احذف هذي السفرة';
 }
 
 function toast(msg,fn,warn){
