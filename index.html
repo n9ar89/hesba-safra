@@ -94,7 +94,8 @@ li.sub{padding-inline-start:14px;background:var(--mist);border-bottom-color:var(
 ul{list-style:none;margin:8px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 li .t{font-weight:700}li .d{font-size:14px;color:var(--mute)}
-li .a{font-weight:800;white-space:nowrap}
+li .a{font-weight:800;white-space:nowrap;text-align:left}
+.a .cx{display:block;font-size:12px;font-weight:600;color:var(--g2);margin-top:2px}
 li.sw{display:block;position:relative;overflow:hidden;padding:0}
 li.sw .mv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;background:var(--bg);position:relative;z-index:1;transition:transform .2s;touch-action:pan-y}
 li.sw.open .mv{transform:translateX(calc(-76px * var(--n,2)));padding-inline-start:10px;box-shadow:6px 0 12px -6px rgba(0,0,0,.2)}
@@ -211,7 +212,7 @@ h1,h2,b,strong{font-weight:800}
       <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
       <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.17 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.18 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -338,6 +339,7 @@ const r3=x=>{const y=Math.round(x*1000)/1000;return y===0?0:y};
 const fmt=(n,c)=>{const d=D(c),f=Math.pow(10,d);let y=Math.round(n*f)/f;if(y===0)y=0;return y.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const money=(n,c=M().currency)=>fmt(n,c)+' '+c;
 // سعر الصرف: 1 home = rate من عملة السفرة
+const cx=n=>conv(n)?'<small class="cx">'+esc(conv(n))+'</small>':'';
 const conv=n=>{const m=M(),h=m.home||'د.ك';return m.rate>0&&h!==m.currency?'≈ '+money(n/m.rate,h):''};
 const toLatin=v=>String(v==null?'':v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
 const num=v=>{let s=toLatin(v).replace(/[\s٬]/g,'').replace(/٫/g,'.');s=s.includes('.')?s.replace(/,/g,''):s.replace(/,/g,'.');return /^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
@@ -446,7 +448,7 @@ function render(){
   const rowHTML=(t,cls)=>{
     const ac=acc.find(a=>a.id===t.acc)||{name:'—'},c=txCat(t,ac);
     const nm=id=>(acc.find(a=>a.id===id)||{name:'—'}).name;
-    return '<li class="sw'+(cls?' '+cls:'')+'"><div class="act"><button type="button" class="xd" data-del="'+esc(t.id)+'">'+BIN+'حذف</button><button type="button" class="xe" data-edit="'+esc(t.id)+'">'+PEN+'تعديل</button></div><div class="mv"><button type="button" class="rowb" data-edit="'+esc(t.id)+'" aria-label="عدّل العملية"><div class="t">'+esc(t.note||c||'بدون وصف')+'</div><div class="d">'+esc(cls?dd(t.date):ac.name+(c?' · '+c:''))+'</div></button><span class="a">'+esc(fmt(t.amt))+'</span></div></li>';
+    return '<li class="sw'+(cls?' '+cls:'')+'"><div class="act"><button type="button" class="xd" data-del="'+esc(t.id)+'">'+BIN+'حذف</button><button type="button" class="xe" data-edit="'+esc(t.id)+'">'+PEN+'تعديل</button></div><div class="mv"><button type="button" class="rowb" data-edit="'+esc(t.id)+'" aria-label="عدّل العملية"><div class="t">'+esc(t.note||c||'بدون وصف')+'</div><div class="d">'+esc(cls?dd(t.date):ac.name+(c?' · '+c:''))+'</div></button><span class="a">'+esc(fmt(t.amt))+cx(t.amt)+'</span></div></li>';
   };
   const nm2=id=>(acc.find(a=>a.id===id)||{name:'—'}).name;
   const trRows=trs(m).filter(t=>!filter||t.from===filter||t.to===filter).slice().sort(byNew);
@@ -471,7 +473,7 @@ function render(){
   const day=s=>s===iso(td)?'اليوم':s===iso(yd)?'أمس':new Date(s+'T00:00').toLocaleDateString('ar-KW-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).replace('،','');
   for(const x of mixed)(g[x.x.date]=g[x.x.date]||[]).push(x.h);
   $('#list').innerHTML=mixed.length?Object.keys(g).map(s=>{const op=!!dayOpen[s],n=g[s].length;
-    return '<li class="g dg"><button type="button" class="gh" data-day="'+esc(s)+'" aria-expanded="'+op+'"><span><span class="n">'+day(s)+'</span><span class="c">'+(n===1?'عملية وحدة':n===2?'عمليتين':n+(n<=10?' عمليات':' عملية'))+'</span></span><span class="a">'+(tot[s]?esc(money(tot[s])):'')+'</span>'+CHEV+'</button></li>'+(op?g[s].join(''):'')}).join(''):'<li class="empty" style="display:block">ما فيه مصاريف مسجلة'+(fa?' في هذا الحساب':'')+' في هذي السفرة.</li>';
+    return '<li class="g dg"><button type="button" class="gh" data-day="'+esc(s)+'" aria-expanded="'+op+'"><span><span class="n">'+day(s)+'</span><span class="c">'+(n===1?'عملية وحدة':n===2?'عمليتين':n+(n<=10?' عمليات':' عملية'))+'</span></span><span class="a">'+(tot[s]?esc(money(tot[s]))+cx(tot[s]):'')+'</span>'+CHEV+'</button></li>'+(op?g[s].join(''):'')}).join(''):'<li class="empty" style="display:block">ما فيه مصاريف مسجلة'+(fa?' في هذا الحساب':'')+' في هذي السفرة.</li>';
   }
   $('#swh').hidden=!!S.noSwipeHint||!$('#list li.sw');
   $('#ach').hidden=!!S.noAccHint||acc.length<2;
