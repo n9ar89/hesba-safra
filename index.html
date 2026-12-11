@@ -112,8 +112,8 @@ li.sub.sw{padding-inline-start:0}li.sub.sw .mv{background:var(--mist);padding-in
 .hint{font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;z-index:8;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom));margin-inline:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .sheet:not([hidden])~.toast{bottom:auto;top:max(16px,env(safe-area-inset-top))}
-.sheet{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheetbox{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{position:fixed;inset:0;top:var(--vt,0px);bottom:auto;height:var(--vh,100%);z-index:8;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheetbox{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start;max-height:min(88vh,calc(var(--vh,100vh) - 24px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{overscroll-behavior:contain;touch-action:none}.sheetbox{touch-action:pan-y}
 .sheetbox h2{margin:0}
 li .rowb,li .rowb:hover{width:100%;height:auto;padding:0;border:0;background:none;color:var(--ink);font-size:16px;text-align:start;border-radius:0;display:block}
@@ -202,7 +202,7 @@ h1,h2,b,strong{font-weight:800}
       <div class="btns"><button type="button" id="wipe" class="danger">امسح مصاريف هذي السفرة</button><button type="button" id="deltrip" class="danger">احذف هذي السفرة</button></div>
       <p class="hint">«امسح المصاريف» يمسح مصاريف السفرة بس. «احذف هذي السفرة» يحذفها كلها مع حساباتها. وبعدها عندك ثانيتين تتراجع.</p>
     </div>
-    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.15 · <bdi dir="ltr">by NaSSaR</bdi></p>
+    <p class="hint" style="text-align:center;margin-top:22px">حسبة السفرة · الإصدار 1.16 · <bdi dir="ltr">by NaSSaR</bdi></p>
 </main>
 </div>
 <button type="button" class="fab" id="fab" aria-label="سجّل مصروف">+</button>
@@ -529,6 +529,11 @@ let lockY=0,locked=false;
 function syncLock(){const open=[...document.querySelectorAll('.sheet')].some(x=>!x.hidden);const b=document.body;
   if(open&&!locked){lockY=window.scrollY;b.style.position='fixed';b.style.top=-lockY+'px';b.style.insetInline='0';b.style.width='100%';locked=true}
   else if(!open&&locked){b.style.position='';b.style.top='';b.style.insetInline='';b.style.width='';window.scrollTo(0,lockY);locked=false}}
+// الكيبورد: النافذة تطلع فوقه، والخانة اللي تكتب فيها تبقى ظاهرة
+if(window.visualViewport){const vv=visualViewport,rs=document.documentElement.style,kb=()=>vv.height<innerHeight-100;
+  const show=()=>{const a=document.activeElement;if(kb()&&a&&a.matches('input,select')&&a.closest('.sheetbox'))setTimeout(()=>a.scrollIntoView({block:'center'}),60)};
+  const fit=()=>{rs.setProperty('--vt',vv.offsetTop+'px');rs.setProperty('--vh',vv.height+'px')};
+  vv.addEventListener('resize',()=>{fit();show()});vv.addEventListener('scroll',fit);document.addEventListener('focusin',()=>setTimeout(show,300));fit()}
 const lockObs=new MutationObserver(syncLock);
 for(const sh of document.querySelectorAll('.sheet'))lockObs.observe(sh,{attributes:true,attributeFilter:['hidden']});
 $('#tcancel').addEventListener('click',()=>{$('#trsheet').hidden=true});
